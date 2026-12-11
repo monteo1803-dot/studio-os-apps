@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio OS</title>
+<meta name="claude:search" content="Application vitrine de Studio OS, un studio où une équipe d'agents IA crée des jeux Roblox et Unity. On y parcourt les 175 univers de jeu, l'équipe d'agents, la galaxie 3D du cerveau du projet et l'histoire de sa construction. Style application mobile sombre et chaleureuse avec onglets en bas.">
+<meta name="theme-color" content="#16131f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="studio-192.png">
+<link rel="apple-touch-icon" href="studio-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16131f;--bg2:#1f1b2b;--card:#26213a;--line:#36304d;--ink:#f6efe4;--mut:#b5aec4;--dim:#857e98;--ocre:#f0a13a;--terra:#e8643f;--bleu:#5b8fe0;--sauge:#6fbf8a;--violet:#a98bff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,-apple-system,system-ui,sans-serif;overflow-x:clip}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.01em}
+.view{display:none;padding-top:calc(14px + env(safe-area-inset-top));animation:in .35s ease}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+button{font:inherit;color:inherit}
+</style>
+</head><body>
+
+<style>
+.hero{position:relative;padding:34px 0 26px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:radial-gradient(closest-side,rgba(240,130,70,.35),transparent 70%);z-index:-1}
+.hero img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 50px -10px rgba(240,120,60,.55);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-2deg)}}
+.hero h1{font-size:44px;font-weight:800;margin-top:18px}
+.hero p{color:var(--mut);font-size:17px;max-width:24em;margin:8px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px}
+.stat b{display:block;font-size:clamp(19px,6vw,26px);font-weight:800;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.stat:nth-child(1) b{color:var(--ocre)}.stat:nth-child(2) b{color:var(--terra)}.stat:nth-child(3) b{color:var(--bleu)}.stat:nth-child(4) b{color:var(--sauge)}.stat:nth-child(5) b{color:var(--violet)}.stat:nth-child(6) b{color:var(--ocre)}
+.sec{margin:30px 0 12px;font-size:24px;font-weight:700}
+.sub{color:var(--mut);margin:-6px 0 14px;font-size:15px}
+.steps{position:relative;margin:0;padding:0;list-style:none}
+.steps li{position:relative;display:flex;gap:14px;padding:0 0 18px}
+.steps li::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(var(--line),transparent)}
+.steps li:last-child::before{display:none}
+.ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#1a1424}
+.steps b{display:block;font-size:17px}.steps span{color:var(--mut);font-size:14.5px}
+.engines{display:flex;gap:10px;margin-top:6px}
+.engine{flex:1;border-radius:18px;padding:16px;background:linear-gradient(135deg,#2c2645,#211c33);border:1px solid var(--line)}
+.engine b{font-size:20px}.engine span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+</style>
+<section class="view on" id="v-accueil"><div class="wrap">
+  <div class="hero"><img src="studio-512.png" alt="Logo Studio OS"><h1>Studio OS</h1><p>Une équipe d'agents IA qui imagine, construit, teste et publie des jeux.</p></div>
+  <div class="stats" id="stats"></div>
+  <h2 class="sec">Comment un jeu naît</h2>
+  <p class="sub">De ton idée au jeu jouable, chaque étape a son agent.</p>
+  <ol class="steps" id="steps"></ol>
+  <h2 class="sec">Deux moteurs</h2>
+  <div class="engines"><div class="engine"><b>Roblox</b><span>Construit directement dans Roblox Studio, scripts Luau, effets et sons.</span></div><div class="engine"><b>Unity</b><span>Les mêmes agents et la même base de mécaniques, version Unity.</span></div></div>
+</div></section>
+
+<style>
+.search{position:sticky;top:0;z-index:5;padding:10px 0 12px;background:linear-gradient(var(--bg) 75%,transparent)}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;outline:none}
+.search input:focus{border-color:var(--ocre)}
+.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:14px;color:var(--mut);cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ulist{display:grid;gap:10px}
+.uc{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;text-align:left;width:100%}
+.uc .mono{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#1a1424}
+.uc b{display:block;font-size:16.5px;line-height:1.2}.uc span{display:block;color:var(--mut);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uc .tag{flex:none;margin-left:auto;font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(111,191,138,.16);color:var(--sauge)}
+.count{color:var(--dim);font-size:14px;margin:4px 0 10px}
+</style>
+<section class="view" id="v-univers"><div class="wrap">
+  <h2 class="sec" style="margin-top:8px">175 univers</h2>
+  <p class="sub">Chaque univers est une fiche complète : monde, personnages, pouvoirs, gestes connus. Le joueur reconnaît l'univers, avec nos propres noms.</p>
+  <div class="search"><input id="q" type="search" placeholder="Chercher un univers, un genre…" autocomplete="off"><div class="chips" id="chips"></div></div>
+  <div class="count" id="count"></div>
+  <div class="ulist" id="ulist"></div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.tm .ico{margin-bottom:10px}
+.tm b{display:block;font-size:16.5px}.tm span{color:var(--mut);font-size:13.5px}
+.pages{display:flex;flex-wrap:wrap;gap:8px}
+.pg{border-radius:12px;padding:9px 12px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
+.pg b{font-weight:600}.pg span{color:var(--dim)}
+</style>
+<section class="view" id="v-equipe"><div class="wrap">
+  <h2 class="sec" style="margin-top:8px">L'équipe qui construit</h2>
+  <p class="sub">Quand tu lances un jeu, Studio OS réunit ces agents. Chacun a ses outils et travaille en parallèle des autres.</p>
+  <div class="team" id="team"></div>
+  <h2 class="sec">Les pages du studio</h2>
+  <p class="sub">Le site Studio OS, de l'idée à la publication.</p>
+  <div class="pages" id="pages"></div>
+</div></section>
+
+<style>
+#gal{display:block;width:100%;height:62vh;min-height:360px;border-radius:24px;background:radial-gradient(ellipse at center,#2a2142,#100d18 70%);touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.galinfo{margin-top:8px;color:var(--dim);font-size:13.5px}
+</style>
+<section class="view" id="v-cerveau"><div class="wrap">
+  <h2 class="sec" style="margin-top:8px">Le cerveau du projet</h2>
+  <p class="sub">Toutes les notes que les IA lisent pour comprendre le projet, reliées entre elles. Glisse pour tourner.</p>
+  <canvas id="gal"></canvas>
+  <div class="galinfo" id="galinfo"></div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px}
+.bar em{font-style:normal;text-align:right;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tl time{flex:none;color:var(--ocre);font-weight:600;width:4.2em}
+.big{display:flex;gap:12px;align-items:flex-end;margin:6px 0 16px}
+.big b{font-size:56px;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--ocre),var(--terra));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big span{color:var(--mut);padding-bottom:8px}
+</style>
+<section class="view" id="v-histoire"><div class="wrap">
+  <h2 class="sec" style="margin-top:8px">Comment je l'ai construit</h2>
+  <p class="sub">Studio OS est mon travail de fin d'études. Je l'ai construit en dirigeant des IA (Claude et ChatGPT), qui écrivent le code et tiennent un journal de chaque étape.</p>
+  <div class="big"><b id="lignes"></b><span>lignes de code</span></div>
+  <div class="bars" id="langs"></div>
+  <h2 class="sec">Le journal</h2>
+  <p class="sub" id="jsub"></p>
+  <div class="bars" id="months"></div>
+  <h2 class="sec">Derniers chantiers</h2>
+  <ul class="tl" id="tl"></ul>
+</div></section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet.on{display:block}
+.sheet .bgd{position:absolute;inset:0;background:rgba(5,3,10,.6);backdrop-filter:blur(4px)}
+.sheet .pan{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--bg2);border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+.pan .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+.pan h3{font-size:28px}.pan .og{color:var(--dim);margin:4px 0 12px}
+.pan p{color:var(--mut)}
+.act{background:var(--card);border-radius:14px;padding:12px;margin:8px 0}
+.act b{display:block}.act span{color:var(--mut);font-size:14px}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.words span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--mut)}
+.close{position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--card);font-size:18px;cursor:pointer}
+</style>
+<div class="sheet" id="sheet"><div class="bgd" id="sbg"></div><div class="pan" id="pan"></div></div>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(22,19,31,.86);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;background:transparent;display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:11.5px;color:var(--dim);cursor:pointer;min-height:48px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--ink)}nav button.on svg{color:var(--ocre)}
+</style>
+<nav><div class="in">
+  <button data-v="accueil" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button data-v="univers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Univers</button>
+  <button data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M14 15.2c.9-.5 1.9-.7 3-.7 2.3 0 4 1.6 4.5 4.5"/></svg>Équipe</button>
+  <button data-v="cerveau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/><path d="M6.4 7.2l3.8 3M17.6 8.2l-3.7 2.6M7.5 16.9l2.9-3.1M16.4 16.8l-2.6-3"/></svg>Cerveau</button>
+  <button data-v="histoire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Histoire</button>
+</div></nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['#f0a13a','#e8643f','#5b8fe0','#6fbf8a','#a98bff','#ef7fb0','#4fc4d6','#ffd166','#c6e27a'];
+const fr=n=>Math.round(n).toLocaleString('fr-FR');
+let D=null;
+
+const STEPS=[['Idée','Tu décris ton jeu, avec tes mots. Ton idée passe toujours en premier.'],['Marché','Les agents étudient ce qui marche sur Roblox en ce moment.'],
+ ['Plan de jeu','Un document de design complet : boucle de jeu, progression, boutique juste.'],['Univers','Si tu choisis un univers, ses personnages, pouvoirs et gestes connus sont prêts.'],
+ ['Construction','L\'équipe d\'agents construit en parallèle : carte, scripts, interface, lumière, sons, effets.'],['Test','Un testeur IA joue au jeu et cherche les bugs avant toi.'],['Publication','Fiche, vignettes et mise en ligne sur Roblox.']];
+const TEAM={architecte:['Architecte','Plan général du jeu et des scripts.'],atelier:['Atelier','Effets spéciaux, animations, modèles 3D.'],decorateur:['Décorateur','Objets et décors de chaque zone.'],
+ eclairagiste:['Éclairagiste','Lumière, ambiance, ciel et brouillard.'],economie:['Économie','Monnaies, boutique, récompenses.'],gameplay:['Gameplay','Contrôles, combats, règles du jeu.'],
+ interface:['Interface','Écrans, menus, boutons, mobile.'],paysagiste:['Paysagiste','Terrain, routes, végétation.'],sonore:['Sonore','Musiques, bruitages, sons d\'interface.']};
+const PAGES={accueil:'le point de départ',idee:'ton idée de jeu',marche:'l\'étude du marché',concept:'le concept et le GDD',construction:'la construction par les agents',test:'le testeur IA',
+ publier:'la publication',cerveau:'la galaxie du cerveau',journal:'le journal des IA',memoire:'la mémoire du studio',agents:'les agents et leurs outils',assets:'la bibliothèque de ressources',
+ crea:'l\'atelier créatif',comparateur:'le duel des modèles IA'};
+
+function stats(){const c=D.code.lignes,code=(c['.py']||0)+(c['.luau']||0)+(c['.js']||0)+(c['.css']||0)+(c['.html']||0);
+ const jn=Object.values(D.journal).reduce((a,b)=>a+b,0);
+ const S=[[D.univers.length,'univers de jeu'],[D.equipe.length,'agents de jeu'],[D.nb_agents_console,'agents de développement'],[fr(code),'lignes de code'],[fr(D.fonctions),'fonctions'],[jn,'étapes au journal']];
+ $('#stats').innerHTML=S.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+ $('#steps').innerHTML=STEPS.map(([t,s],i)=>`<li><div class="ico" style="background:${COL[i%COL.length]}">${i+1}</div><div><b>${t}</b><span>${s}</span></div></li>`).join('');
+ $('#lignes').textContent=fr(code);
+ const L=[['Python','.py','#5b8fe0'],['Luau (Roblox)','.luau','#6fbf8a'],['JavaScript','.js','#f0a13a'],['HTML','.html','#e8643f'],['CSS','.css','#a98bff']].map(([n,e,col])=>[n,D.code.lignes[e]||0,col]);
+ const mx=Math.max(...L.map(x=>x[1]));
+ $('#langs').innerHTML=L.map(([n,v,col])=>`<div class="bar"><span>${n}</span><i style="width:${Math.max(2,v/mx*100)}%;background:${col}"></i><em>${fr(v)}</em></div>`).join('');
+ const M=Object.entries(D.journal),mm=Math.max(...M.map(x=>x[1])),mois=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+ $('#jsub').textContent=`${jn} entrées : chaque fois qu'une IA termine une tâche, elle écrit ce qu'elle a fait, ce qui est testé et ce qui ne l'est pas.`;
+ $('#months').innerHTML=M.map(([m,v])=>`<div class="bar"><span>${mois[+m.slice(5)-1]} ${m.slice(0,4)}</span><i style="width:${v/mm*100}%;background:linear-gradient(90deg,var(--ocre),var(--terra))"></i><em>${v}</em></div>`).join('');
+ $('#tl').innerHTML=[...D.journal_titres].reverse().slice(0,14).map(t=>{const m=t.match(/^(\d{4})-(\d{2})-(\d{2}) [^-]+- (.+)$/);return m?`<li><time>${+m[3]} ${mois[+m[2]-1]}</time><span>${esc(m[4])}</span></li>`:''}).join('');
+ $('#team').innerHTML=D.equipe.map((k,i)=>{const t=TEAM[k]||[k,''];return`<div class="tm"><div class="ico" style="background:${COL[i%COL.length]}">${esc(t[0][0])}</div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`}).join('');
+ $('#pages').innerHTML=D.pages.map(p=>`<div class="pg"><b>${esc(p.charAt(0).toUpperCase()+p.slice(1))}</b> <span>· ${esc(PAGES[p]||'')}</span></div>`).join('')}
+
+/* ---- univers ---- */
+let filt='Tous';
+const cat=u=>{const g=(u.genre+' '+u.pitch).toLowerCase();return /horreur|épouvante|survie/.test(g)?'Horreur':/football|sport|course/.test(g)?'Sport':/manga|anime|shōnen|shonen/.test(g)?'Manga':/conte|mytholog|légende|fable/.test(g)?'Contes':/fantasy|magie|sorcier/.test(g)?'Fantasy':/science-fiction|espace|robot|cyber/.test(g)?'Science-fiction':'Aventure'};
+function renderU(){const q=$('#q').value.trim().toLowerCase();
+ const L=D.univers.filter(u=>(filt=='Tous'||cat(u)==filt)&&(!q||(u.monde+' '+u.origine+' '+u.genre+' '+u.pitch).toLowerCase().includes(q)));
+ $('#count').textContent=L.length+' univers';
+ $('#ulist').innerHTML=L.map((u,i)=>`<button class="uc" data-id="${esc(u.id)}"><div class="mono" style="background:${COL[(D.univers.indexOf(u))%COL.length]}">${esc((u.monde||u.origine||'?').trim()[0].toUpperCase())}</div><div style="min-width:0"><b>${esc(u.monde||u.origine)}</b><span>${esc(u.monde?'d\'après '+u.origine:u.genre)}</span></div>${u.libre?'<span class="tag">libre</span>':''}</button>`).join('');
+ $('#ulist').querySelectorAll('.uc').forEach(b=>b.onclick=()=>openU(b.dataset.id))}
+function openU(id){const u=D.univers.find(x=>x.id==id);if(!u)return;
+ $('#pan').innerHTML=`<div class="grab"></div><button class="close" id="cl" aria-label="Fermer">✕</button><h3>${esc(u.monde||u.origine)}</h3><div class="og">${esc(u.monde?'d\'après '+u.origine:'')}${u.libre?' · domaine public':''}</div>
+ <p>${esc(u.pitch||u.genre)}${(u.pitch||'').length>=258?'…':''}</p>${u.genre?`<p style="color:var(--dim);font-size:14px">${esc(u.genre)}</p>`:''}
+ ${u.actions.length?'<h3 style="font-size:19px;margin:18px 0 6px">Gestes connus du joueur</h3>'+u.actions.map(a=>`<div class="act"><b>${esc(a.nom)}</b><span>${esc([a.qui,a.desc].filter(Boolean).join(' · '))}</span></div>`).join(''):''}
+ ${u.mots&&u.mots.length?'<div class="words">'+u.mots.map(m=>`<span>${esc(typeof m=='string'?m:JSON.stringify(m))}</span>`).join('')+'</div>':''}`;
+ $('#sheet').classList.add('on');$('#cl').onclick=closeS}
+function closeS(){$('#sheet').classList.remove('on')}
+$('#sbg').onclick=closeS;
+
+/* ---- galaxie du cerveau (3D projetée sur un canvas) ---- */
+let G=null;
+function galaxy(){const cv=$('#gal'),ctx=cv.getContext('2d');const N=D.cerveau.nodes,Lk=D.cerveau.links;
+ const groups=[...new Set(N.map(n=>n.g))];const gc=g=>COL[groups.indexOf(g)%COL.length];
+ const deg=new Array(N.length).fill(0);Lk.forEach(([a,b])=>{deg[a]++;deg[b]++});
+ const cen=groups.map((g,i)=>{const t=i/groups.length*Math.PI*2,p=Math.acos(1-2*(i+.5)/groups.length);return[Math.cos(t)*Math.sin(p)*200,Math.cos(p)*170,Math.sin(t)*Math.sin(p)*200]});
+ const P=N.map((n,i)=>{const c=cen[groups.indexOf(n.g)],r=40+Math.random()*80,a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);return[c[0]+r*Math.sin(b)*Math.cos(a),c[1]+r*Math.cos(b),c[2]+r*Math.sin(b)*Math.sin(a)]});
+ const counts={};N.forEach(n=>counts[n.g]=(counts[n.g]||0)+1);
+ $('#legend').innerHTML=groups.sort((a,b)=>counts[b]-counts[a]).slice(0,10).map(g=>`<span><i style="background:${gc(g)}"></i>${esc(g)} · ${counts[g]}</span>`).join('');
+ $('#galinfo').textContent=`${N.length} notes · ${Lk.length} liens`;
+ let ry=0,rx=-.25,drag=null,vy=.0025;
+ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,ry,rx];cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0])*.008;rx=Math.max(-1.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*.006))};
+ cv.onpointerup=()=>{drag=null};
+ function frame(){if(!$('#v-cerveau').classList.contains('on')){G=null;return}
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!=w*dpr){cv.width=w*dpr;cv.height=h*dpr}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);if(!drag)ry+=vy;
+  const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),f=Math.min(w,h)*1.25,sc=Math.min(w,h)/560;
+  const Q=P.map(([x,y,z])=>{const X=x*cy-z*sy,Z1=x*sy+z*cy,Y=y*cx-Z1*sx,Z=y*sx+Z1*cx;const k=f/(f+Z*sc*1.4);return[w/2+X*sc*k,h/2+Y*sc*k,Z,k]});
+  ctx.lineWidth=.6;for(const[a,b]of Lk){const A=Q[a],B=Q[b];ctx.strokeStyle=`rgba(200,180,255,${.05+.1*Math.max(0,(A[3]+B[3])/2-.8)})`;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+  const order=Q.map((q,i)=>i).sort((a,b)=>Q[b][2]-Q[a][2]);
+  for(const i of order){const[x,y,z,k]=Q[i],r=(1.6+Math.sqrt(deg[i])*1.1)*k;ctx.globalAlpha=Math.max(.25,Math.min(1,k-.1));ctx.fillStyle=gc(N[i].g);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+   if(deg[i]>14&&k>1){ctx.fillStyle='#f6efe4';ctx.font='600 11px Outfit,system-ui';ctx.fillText(N[i].n.slice(0,22),x+r+3,y+4)}}
+  ctx.globalAlpha=1;G=requestAnimationFrame(frame)}
+ if(!G)frame()}
+
+/* ---- navigation ---- */
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+ scrollTo(0,0);if(v=='cerveau'&&D)galaxy();if(location.hash!='#'+v)history.replaceState(null,'','#'+v)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;stats();
+ const cats=['Tous',...new Set(D.univers.map(cat))];$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c=='Tous'?'on':''}">${c}</button>`).join('');
+ $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filt=b.textContent;$('#chips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));renderU()});
+ $('#q').oninput=renderU;renderU();
+ const h=location.hash.slice(1);if(['univers','equipe','cerveau','histoire'].includes(h))show(h)});
+if('serviceWorker'in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body></html>
